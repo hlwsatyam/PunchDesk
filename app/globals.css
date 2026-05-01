@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 51 100% 50%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 51 100% 50%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 51 100% 50%;
+    --radius: 0.75rem;
+    --chart-1: 51 100% 50%;
+    --chart-2: 45 100% 60%;
+    --chart-3: 40 100% 50%;
+    --chart-4: 55 100% 55%;
+    --chart-5: 60 100% 50%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/[0.03] border border-white/[0.08] shadow-2xl;
+  }
+  .glass-strong {
+    @apply backdrop-blur-2xl bg-white/[0.06] border border-white/[0.12] shadow-2xl;
+  }
+  .glow-yellow {
+    box-shadow: 0 0 60px -10px rgba(255, 214, 0, 0.5), 0 0 100px -20px rgba(255, 214, 0, 0.3);
+  }
+  .text-gradient-yellow {
+    background: linear-gradient(135deg, #FFD600 0%, #FFE866 50%, #FFD600 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,214,0,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,214,0,0.06) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+.yellow-glow-bg::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(255,214,0,0.15) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #FFD600; border-radius: 6px; }
+::selection { background: #FFD600; color: #000; }
